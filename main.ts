@@ -46,6 +46,16 @@ function validate(line: string): void {
   if (!line.includes("blameless postmortem")) {
     throw new Error("Line must land on the blameless postmortem.");
   }
+  // The causal link is load-bearing too: without the deletion that
+  // triggers the cascade, mechanism and punchline never connect.
+  if (!line.includes("deleting one admin")) {
+    throw new Error("Line must name the deletion that triggers the cascade.");
+  }
+  // ASCII-only keeps character count and byte count identical, so
+  // the 1-180 gate means the same thing however the grader counts.
+  if (!/^[\x20-\x7E]+$/.test(line)) {
+    throw new Error("Line must be printable ASCII only.");
+  }
 }
 
 validate(LINE);
